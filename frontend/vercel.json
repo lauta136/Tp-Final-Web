@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://REEMPLAZAR-POR-URL-DEL-BACKEND.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://liga-amateur-api-bicc.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
