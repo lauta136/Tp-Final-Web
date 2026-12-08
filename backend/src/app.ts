@@ -3,7 +3,7 @@ import cors from "cors";
 import swaggerUi from "swagger-ui-express";
 import { toNodeHandler } from "better-auth/node";
 import { env } from "./config/env.js";
-import { auth } from "./lib/auth.js";
+import { auth, isGoogleEnabled } from "./lib/auth.js";
 import { loadSession } from "./middlewares/auth.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 import { equiposRouter } from "./modules/equipos/equipo.routes.js";
@@ -25,6 +25,11 @@ app.use(express.json());
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
+});
+
+/** Configuración pública que necesita el frontend. */
+app.get("/api/config", (_req, res) => {
+  res.json({ googleEnabled: isGoogleEnabled });
 });
 
 app.get("/api/docs.json", (_req, res) => {
