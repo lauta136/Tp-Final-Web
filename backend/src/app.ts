@@ -6,6 +6,7 @@ import { auth } from "./lib/auth.js";
 import { loadSession } from "./middlewares/auth.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 import { equiposRouter } from "./modules/equipos/equipo.routes.js";
+import { jugadoresRouter } from "./modules/jugadores/jugador.routes.js";
 import { partidosRouter } from "./modules/partidos/partido.routes.js";
 
 export const app = express();
@@ -26,6 +27,7 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api", loadSession);
 app.use("/api/equipos", equiposRouter);
+app.use("/api/jugadores", jugadoresRouter);
 app.use("/api/partidos", partidosRouter);
 
 app.use(notFoundHandler);
