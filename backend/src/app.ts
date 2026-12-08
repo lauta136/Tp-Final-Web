@@ -5,6 +5,7 @@ import { env } from "./config/env.js";
 import { auth } from "./lib/auth.js";
 import { loadSession } from "./middlewares/auth.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
+import { equiposRouter } from "./modules/equipos/equipo.routes.js";
 
 export const app = express();
 
@@ -23,6 +24,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api", loadSession);
+app.use("/api/equipos", equiposRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
