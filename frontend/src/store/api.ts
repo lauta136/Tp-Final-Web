@@ -9,5 +9,9 @@ export const api = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({ baseUrl: "/api", credentials: "include" }),
   tagTypes: ["Equipo", "Jugador", "Partido", "Tabla"],
-  endpoints: () => ({}),
+  endpoints: (build) => ({
+    getConfig: build.query<{ googleEnabled: boolean }, void>({ query: () => "/config" }),
+  }),
 });
+
+export const { useGetConfigQuery } = api;
