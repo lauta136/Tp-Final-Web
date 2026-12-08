@@ -207,6 +207,25 @@ a {
   margin-bottom: 1.5rem;
 }
 
+/* Páginas de texto (política de privacidad). */
+.page.prose {
+  max-width: 760px;
+  line-height: 1.65;
+}
+
+.prose h2 {
+  font-size: 1.2rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
 /* ---------- Hero / home ---------- */
 .hero {
   background:
