@@ -3,8 +3,8 @@ import type { ListParams, Paginated } from "../../lib/types";
 import type { Equipo, EquipoInput } from "./types";
 
 /**
- * Endpoints de equipos. Las mutaciones invalidan también partidos y la
- * tabla, porque esas vistas muestran datos del equipo (nombre, colores, estado).
+ * Endpoints de equipos. Las mutaciones invalidan también jugadores, partidos y
+ * la tabla, porque esas vistas muestran datos del equipo (nombre, colores, estado).
  */
 export const equiposApi = api.injectEndpoints({
   endpoints: (build) => ({
@@ -21,11 +21,11 @@ export const equiposApi = api.injectEndpoints({
     }),
     updateEquipo: build.mutation<Equipo, { id: string; body: Partial<EquipoInput> }>({
       query: ({ id, body }) => ({ url: `/equipos/${id}`, method: "PATCH", body }),
-      invalidatesTags: (_r, _e, { id }) => [{ type: "Equipo", id }, { type: "Equipo", id: "LIST" }, "Partido", "Tabla"],
+      invalidatesTags: (_r, _e, { id }) => [{ type: "Equipo", id }, { type: "Equipo", id: "LIST" }, "Jugador", "Partido", "Tabla"],
     }),
     deleteEquipo: build.mutation<void, { id: string; permanente: boolean }>({
       query: ({ id, permanente }) => ({ url: `/equipos/${id}`, method: "DELETE", params: { permanente } }),
-      invalidatesTags: (_r, _e, { id }) => [{ type: "Equipo", id }, { type: "Equipo", id: "LIST" }, "Partido", "Tabla"],
+      invalidatesTags: (_r, _e, { id }) => [{ type: "Equipo", id }, { type: "Equipo", id: "LIST" }, "Jugador", "Partido", "Tabla"],
     }),
   }),
 });
