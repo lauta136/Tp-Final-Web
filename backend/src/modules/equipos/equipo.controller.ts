@@ -1,10 +1,12 @@
 import type { Request, Response } from "express";
 import type { QueryFilter } from "mongoose";
 import { EquipoModel, type Equipo } from "./equipo.model.js";
+import { JugadorModel } from "../jugadores/jugador.model.js";
+import { PartidoModel } from "../partidos/partido.model.js";
 import type { ListEquiposQuery } from "./equipo.schema.js";
 import { isAdmin } from "../../middlewares/auth.js";
 import { buildPage } from "../../utils/pagination.js";
-import { notFound } from "../../utils/httpError.js";
+import { HttpError, notFound } from "../../utils/httpError.js";
 import { escapeRegex, type DeleteQuery } from "../../utils/query.js";
 import { isValidObjectId } from "../../utils/objectId.js";
 
@@ -70,6 +72,16 @@ export async function deleteEquipo(req: Request<{ id: string }>, res: Response) 
   }
 
   const id = req.params.id;
+  const [jugadores, partidos] = await Promise.all([
+    JugadorModel.countDocuments({ equipo: id }),
+    PartidoModel.countDocuments({ $or: [{ equipoLocal: id }, { equipoVisitante: id }] }),
+  ]);
+  if (jugadores > 0 || partidos > 0) {
+    throw new HttpError(
+      409,
+      `No se puede eliminar definitivamente: el equipo tiene ${jugadores} jugador(es) y ${partidos} partido(s) asociados. Use la baja lógica o elimine primero esos registros.`,
+    );
+  }
   const equipo = await EquipoModel.findByIdAndDelete(id).lean();
   if (!equipo) throw notFound("Equipo");
   res.status(204).end();
