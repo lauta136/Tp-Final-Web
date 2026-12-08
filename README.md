@@ -4,8 +4,8 @@ Aplicación web full stack para administrar y seguir un torneo de fútbol amateu
 
 > Trabajo Práctico Final — Metodologías y Desarrollos Web (UAI, Turno Mañana, 2026).
 
-- **Frontend:** `https://<completar>.vercel.app`
-- **Backend:** `https://<completar>.onrender.com` — documentación de la API en `/api/docs`
+- **Frontend:** https://liga-amateur-uai.vercel.app
+- **Backend:** https://liga-amateur-api-bicc.onrender.com — documentación de la API en [`/api/docs`](https://liga-amateur-api-bicc.onrender.com/api/docs)
 
 ---
 
@@ -184,7 +184,7 @@ Si `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` quedan vacías, el inicio de sesi
 2. **Backend en Render** (*Web Service*):
    - Root directory: `backend` · Build command: `npm install --include=dev && npm run build` (con `NODE_ENV=production`, npm omite las dependencias de desarrollo y faltaría el compilador de TypeScript) · Start command: `npm start`.
    - Variables: las de la tabla anterior, con `NODE_ENV=production` y `BETTER_AUTH_URL` y `FRONTEND_URL` iguales a la URL de Vercel.
-   - Cargar los datos de ejemplo una vez desde la shell de Render: `npm run seed:prod`.
+   - Cargar los datos de ejemplo una vez. El plan gratuito de Render no tiene shell, así que se corre localmente apuntando a Atlas: en `backend/.env`, `MONGODB_URI` con la cadena de Atlas y luego `npm run seed`.
 3. **Frontend en Vercel:** importar el repositorio con root directory `frontend` (Vite se detecta solo). Antes, reemplazar en `frontend/vercel.json` la URL del backend de Render.
 4. **Google (opcional):** en Google Cloud Console crear credenciales OAuth (aplicación web) con:
    - Orígenes autorizados: `https://<frontend>.vercel.app`
