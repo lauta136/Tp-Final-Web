@@ -1,6 +1,9 @@
 import express from "express";
 import cors from "cors";
+import { toNodeHandler } from "better-auth/node";
 import { env } from "./config/env.js";
+import { auth } from "./lib/auth.js";
+import { loadSession } from "./middlewares/auth.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 export const app = express();
@@ -10,12 +13,16 @@ app.set("trust proxy", 1);
 
 app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
 
+// Better Auth debe montarse antes de express.json(): lee el body por su cuenta.
+app.all("/api/auth/*splat", toNodeHandler(auth));
+
 app.use(express.json());
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
+app.use("/api", loadSession);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
