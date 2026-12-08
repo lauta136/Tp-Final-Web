@@ -9,6 +9,7 @@ export function AdminLayout() {
       </header>
       <nav className="tabs" aria-label="Secciones de administración">
         <NavLink to="/admin/equipos">Equipos</NavLink>
+        <NavLink to="/admin/jugadores">Jugadores</NavLink>
         <NavLink to="/admin/partidos">Partidos</NavLink>
       </nav>
       <Outlet />
