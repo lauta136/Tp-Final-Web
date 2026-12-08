@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import swaggerUi from "swagger-ui-express";
 import { toNodeHandler } from "better-auth/node";
 import { env } from "./config/env.js";
 import { auth } from "./lib/auth.js";
@@ -8,6 +9,7 @@ import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 import { equiposRouter } from "./modules/equipos/equipo.routes.js";
 import { jugadoresRouter } from "./modules/jugadores/jugador.routes.js";
 import { partidosRouter } from "./modules/partidos/partido.routes.js";
+import { swaggerDocument } from "./docs/swagger.js";
 
 export const app = express();
 
@@ -24,6 +26,11 @@ app.use(express.json());
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
+
+app.get("/api/docs.json", (_req, res) => {
+  res.json(swaggerDocument);
+});
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use("/api", loadSession);
 app.use("/api/equipos", equiposRouter);
