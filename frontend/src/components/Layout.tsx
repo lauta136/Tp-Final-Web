@@ -7,6 +7,7 @@ export function Layout() {
   const { data: session } = useSession();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const isAdmin = session?.user.role === "admin";
 
   const handleSignOut = async () => {
     await signOut();
@@ -26,6 +27,8 @@ export function Layout() {
             <NavLink to="/" end>
               Inicio
             </NavLink>
+            <NavLink to="/equipos">Equipos</NavLink>
+            {isAdmin && <NavLink to="/admin">Administración</NavLink>}
           </nav>
           <div className="session">
             {session ? (
