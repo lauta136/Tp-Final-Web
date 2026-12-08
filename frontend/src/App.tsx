@@ -9,6 +9,7 @@ import { JugadoresAdminPage } from "./features/jugadores/JugadoresAdminPage";
 import { JugadoresPage } from "./features/jugadores/JugadoresPage";
 import { PartidosAdminPage } from "./features/partidos/PartidosAdminPage";
 import { PartidosPage } from "./features/partidos/PartidosPage";
+import { UsuariosAdminPage } from "./features/usuarios/UsuariosAdminPage";
 import { AdminLayout } from "./pages/AdminLayout";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -38,6 +39,7 @@ export function App() {
           <Route path="equipos" element={<EquiposAdminPage />} />
           <Route path="jugadores" element={<JugadoresAdminPage />} />
           <Route path="partidos" element={<PartidosAdminPage />} />
+          <Route path="usuarios" element={<UsuariosAdminPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

@@ -11,6 +11,7 @@ export function AdminLayout() {
         <NavLink to="/admin/equipos">Equipos</NavLink>
         <NavLink to="/admin/jugadores">Jugadores</NavLink>
         <NavLink to="/admin/partidos">Partidos</NavLink>
+        <NavLink to="/admin/usuarios">Usuarios y sesiones</NavLink>
       </nav>
       <Outlet />
     </section>
