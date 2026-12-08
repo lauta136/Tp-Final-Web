@@ -260,6 +260,32 @@ a {
   gap: 0.75rem;
 }
 
+.scorers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.scorers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.scorers li:last-child {
+  border-bottom: 0;
+}
+
+.goals {
+  font-weight: 800;
+  color: var(--green-700);
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;

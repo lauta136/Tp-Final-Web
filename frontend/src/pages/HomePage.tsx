@@ -3,6 +3,7 @@ import { Empty, ErrorBox, Loading } from "../components/Status";
 import { MatchCard } from "../features/partidos/MatchCard";
 import { TablaPosiciones } from "../features/partidos/TablaPosiciones";
 import { useListPartidosQuery } from "../features/partidos/partidosApi";
+import { useListJugadoresQuery } from "../features/jugadores/jugadoresApi";
 
 function UltimosResultados() {
   const { data, isLoading, error } = useListPartidosQuery({ jugado: true, limit: 3 }, { refetchOnMountOrArgChange: true });
@@ -18,6 +19,27 @@ function UltimosResultados() {
   );
 }
 
+function Goleadores() {
+  const { data } = useListJugadoresQuery({ posicion: "delantero", limit: 50 }, { refetchOnMountOrArgChange: true });
+  const top = [...(data?.data ?? [])].sort((a, b) => b.goles - a.goles).slice(0, 5);
+  if (!top.length) return null;
+  return (
+    <ol className="scorers">
+      {top.map((j) => (
+        <li key={j._id}>
+          <span>
+            <strong>
+              {j.nombre} {j.apellido}
+            </strong>
+            <span className="muted small"> · {j.equipo?.nombre}</span>
+          </span>
+          <span className="goals">{j.goles}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function HomePage() {
   return (
     <>
@@ -25,7 +47,7 @@ export function HomePage() {
         <div className="hero-inner">
           <p className="eyebrow">Temporada 2026</p>
           <h1>Liga Amateur de Fútbol</h1>
-          <p>Posiciones, resultados y fixture de todos los equipos, actualizados en tiempo real.</p>
+          <p>Posiciones, resultados, fixture y planteles de todos los equipos, actualizados en tiempo real.</p>
           <div className="hero-actions">
             <Link to="/partidos" className="btn btn-light">
               Ver fixture
@@ -44,6 +66,8 @@ export function HomePage() {
         <aside>
           <h2>Últimos resultados</h2>
           <UltimosResultados />
+          <h2>Goleadores</h2>
+          <Goleadores />
         </aside>
       </section>
     </>
