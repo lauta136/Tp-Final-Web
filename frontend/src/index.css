@@ -406,6 +406,17 @@ select {
   width: 100%;
 }
 
+/* Flecha propia: la nativa queda pegada al borde y cambia entre navegadores. */
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
 input:focus,
 select:focus {
   outline: 2px solid rgb(22 163 74 / 0.35);
@@ -484,6 +495,12 @@ select:focus {
 .toolbar select {
   width: auto;
   min-width: 220px;
+}
+
+/* Ancho suficiente para que el placeholder ("Buscar por nombre o apellido…") no se corte. */
+.toolbar input[type="search"] {
+  flex: 1 1 300px;
+  max-width: 380px;
 }
 
 .segmented {
@@ -725,7 +742,8 @@ select:focus {
 
 .table select {
   width: auto;
-  padding: 0.3rem 0.5rem;
+  padding: 0.3rem 2rem 0.3rem 0.6rem;
+  background-position: right 0.6rem center;
 }
 
 .row-inactive td {
@@ -956,9 +974,11 @@ select:focus {
   }
 
   .toolbar input,
-  .toolbar select {
+  .toolbar select,
+  .toolbar input[type="search"] {
     width: 100%;
     min-width: 0;
+    max-width: none;
   }
 
   .section-header {
