@@ -59,7 +59,9 @@ export function Layout() {
       <main className="main">
         <Outlet />
       </main>
-      <footer className="footer">Liga Amateur · Metodologías y Desarrollos Web · UAI 2026</footer>
+      <footer className="footer">
+        Liga Amateur · Metodologías y Desarrollos Web · UAI 2026 · <Link to="/privacidad">Privacidad</Link>
+      </footer>
     </div>
   );
 }
