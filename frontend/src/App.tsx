@@ -13,6 +13,7 @@ import { UsuariosAdminPage } from "./features/usuarios/UsuariosAdminPage";
 import { AdminLayout } from "./pages/AdminLayout";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PrivacidadPage } from "./pages/PrivacidadPage";
 
 export function App() {
   return (
@@ -25,6 +26,7 @@ export function App() {
         <Route path="partidos" element={<PartidosPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="registro" element={<RegisterPage />} />
+        <Route path="privacidad" element={<PrivacidadPage />} />
 
         {/* Rutas privadas: requieren sesión y rol admin */}
         <Route
