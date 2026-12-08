@@ -5,7 +5,10 @@ import { LoginPage } from "./features/auth/LoginPage";
 import { RegisterPage } from "./features/auth/RegisterPage";
 import { EquiposAdminPage } from "./features/equipos/EquiposAdminPage";
 import { EquiposPage } from "./features/equipos/EquiposPage";
+import { PartidosAdminPage } from "./features/partidos/PartidosAdminPage";
+import { PartidosPage } from "./features/partidos/PartidosPage";
 import { AdminLayout } from "./pages/AdminLayout";
+import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 export function App() {
@@ -13,7 +16,9 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         {/* Rutas públicas */}
+        <Route index element={<HomePage />} />
         <Route path="equipos" element={<EquiposPage />} />
+        <Route path="partidos" element={<PartidosPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="registro" element={<RegisterPage />} />
 
@@ -28,6 +33,7 @@ export function App() {
         >
           <Route index element={<Navigate to="equipos" replace />} />
           <Route path="equipos" element={<EquiposAdminPage />} />
+          <Route path="partidos" element={<PartidosAdminPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

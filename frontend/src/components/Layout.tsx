@@ -28,6 +28,7 @@ export function Layout() {
               Inicio
             </NavLink>
             <NavLink to="/equipos">Equipos</NavLink>
+            <NavLink to="/partidos">Partidos</NavLink>
             {isAdmin && <NavLink to="/admin">Administración</NavLink>}
           </nav>
           <div className="session">
