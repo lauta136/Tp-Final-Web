@@ -1,6 +1,6 @@
 # Liga Amateur
 
-Aplicación web full stack para administrar y seguir un torneo de fútbol amateur. El sitio público muestra la **tabla de posiciones**, el **fixture con resultados** y los **equipos**; un panel de administración privado permite gestionar todos esos datos.
+Aplicación web full stack para administrar y seguir un torneo de fútbol amateur. El sitio público muestra la **tabla de posiciones**, el **fixture con resultados**, los **equipos** y los **planteles**; un panel de administración privado permite gestionar todos esos datos.
 
 > Trabajo Práctico Final — Metodologías y Desarrollos Web (UAI, Turno Mañana, 2026).
 
@@ -13,7 +13,8 @@ Aplicación web full stack para administrar y seguir un torneo de fútbol amateu
 
 | Integrante | Modelo a cargo | Requisitos opcionales |
 | --- | --- | --- |
-| Berca, Lautaro | `equipos` | Paginación de equipos · API documentada con Swagger 2.0 · Inicio de sesión con Google |
+| Berca, Lautaro | `equipos` | Paginación de equipos · API documentada con Swagger 2.0 |
+| Koch, Maximiliano | `jugadores` | Paginación de jugadores · Inicio de sesión con Google |
 | Bocadi, Juan Cruz | `partidos` | Paginación de partidos · Panel de administración de sesiones y permisos |
 
 ---
@@ -21,8 +22,8 @@ Aplicación web full stack para administrar y seguir un torneo de fútbol amateu
 ## Funcionalidades
 
 **Vista pública (sin sesión)**
-- Inicio con tabla de posiciones (calculada a partir de los partidos jugados), y últimos resultados.
-- Listado de equipos y partidos con búsqueda, filtros y paginación.
+- Inicio con tabla de posiciones (calculada a partir de los partidos jugados), últimos resultados y goleadores.
+- Listado de equipos, jugadores y partidos con búsqueda, filtros y paginación.
 
 **Autenticación**
 - Registro, inicio y cierre de sesión con email y contraseña (Better Auth, sesiones persistidas en MongoDB).
@@ -30,7 +31,7 @@ Aplicación web full stack para administrar y seguir un torneo de fútbol amateu
 - Roles `user` y `admin`. Todo usuario nuevo recibe el rol `user`; el rol no puede elegirse al registrarse.
 
 **Panel de administración (`/admin`, solo rol `admin`)**
-- CRUD completo de equipos y partidos: listado, alta, modificación y eliminación.
+- CRUD completo de equipos, jugadores y partidos: listado, alta, modificación y eliminación.
 - **Baja lógica** (“Dar de baja”: el registro queda inactivo y deja de verse en el sitio público, se puede reactivar) y **baja física** (“Eliminar”: borra el documento). Ambas piden confirmación en una ventana modal.
 - Gestión de usuarios: cambio de rol y consulta o revocación de sesiones activas.
 
@@ -38,7 +39,8 @@ Aplicación web full stack para administrar y seguir un torneo de fútbol amateu
 
 | Modelo | Atributos | Reglas |
 | --- | --- | --- |
-| **Equipo** | `nombre` (texto, único), `ciudad` (texto), `fechaFundacion` (fecha), `cantidadSocios` (número), `colores` (texto), `activo` (booleano) | La fundación no puede ser futura. No se puede eliminar físicamente un equipo con partidos asociados (409). |
+| **Equipo** | `nombre` (texto, único), `ciudad` (texto), `fechaFundacion` (fecha), `cantidadSocios` (número), `colores` (texto), `activo` (booleano) | La fundación no puede ser futura. No se puede eliminar físicamente un equipo con jugadores o partidos asociados (409). |
+| **Jugador** | `nombre`, `apellido` (texto), `fechaNacimiento` (fecha), `dorsal` (número 1–99), `posicion` (enum), `goles` (número), `equipo` (referencia), `activo` (booleano) | Edad entre 16 y 60 años. El equipo debe existir y estar activo. |
 | **Partido** | `equipoLocal`, `equipoVisitante` (referencias), `fecha` (fecha y hora), `jornada` (número), `estadio` (texto), `jugado` (booleano), `golesLocal`, `golesVisitante` (número), `activo` (booleano) | Local y visitante distintos. Un partido jugado requiere resultado y no puede tener fecha futura. |
 
 ---
@@ -66,6 +68,7 @@ Aplicación web full stack para administrar y seguir un torneo de fútbol amateu
 │       ├── middlewares/     sesión, roles (401/403), validación (400) y manejo de errores
 │       ├── modules/         un módulo por modelo: model · schema · controller · routes
 │       │   ├── equipos/
+│       │   ├── jugadores/
 │       │   └── partidos/
 │       ├── docs/swagger.ts  especificación Swagger 2.0
 │       ├── app.ts           armado de la aplicación Express
@@ -80,8 +83,8 @@ Aplicación web full stack para administrar y seguir un torneo de fútbol amateu
         └── pages/           inicio, layout de administración y 404
 ```
 
-**Flujo de una petición** (por ejemplo, alta de un partido):
-formulario (React Hook Form + Zod) → mutación de RTK Query (`POST /api/partidos`, con la cookie de sesión) → `loadSession` carga el usuario → `requireAdmin` (401/403) → `validateBody` (400) → controlador → Mongoose → MongoDB. Al responder, RTK Query invalida las etiquetas afectadas y las vistas pública y de administración se actualizan solas.
+**Flujo de una petición** (por ejemplo, alta de un jugador):
+formulario (React Hook Form + Zod) → mutación de RTK Query (`POST /api/jugadores`, con la cookie de sesión) → `loadSession` carga el usuario → `requireAdmin` (401/403) → `validateBody` (400) → controlador → Mongoose → MongoDB. Al responder, RTK Query invalida las etiquetas afectadas y las vistas pública y de administración se actualizan solas.
 
 **Mismo origen para las cookies.** El frontend siempre llama a rutas relativas `/api/...`. En desarrollo, Vite reenvía `/api` al backend (`vite.config.ts`); en producción lo hace Vercel (`frontend/vercel.json`). Así la cookie de sesión de Better Auth es de primera parte y funciona en cualquier navegador sin configurar CORS ni cookies de terceros.
 
@@ -89,7 +92,7 @@ formulario (React Hook Form + Zod) → mutación de RTK Query (`POST /api/partid
 
 | Acción | Método | Ruta | Acceso |
 | --- | --- | --- | --- |
-| Listar (paginado y con filtros) | `GET` | `/api/{equipos,partidos}?page=&limit=` | Público |
+| Listar (paginado y con filtros) | `GET` | `/api/{equipos,jugadores,partidos}?page=&limit=` | Público |
 | Obtener por id | `GET` | `/api/{recurso}/:id` | Público |
 | Crear | `POST` | `/api/{recurso}` | Admin |
 | Modificar | `PUT` / `PATCH` | `/api/{recurso}/:id` | Admin |
@@ -141,7 +144,7 @@ npm run dev               # http://localhost:5173
 | --- | --- | --- |
 | backend | `npm run dev` | Servidor con recarga automática |
 | backend | `npm run build` / `npm start` | Compila a `dist/` y lo ejecuta |
-| backend | `npm run seed` | Datos de ejemplo y usuarios de prueba (**borra** equipos y partidos) |
+| backend | `npm run seed` | Datos de ejemplo y usuarios de prueba (**borra** equipos, jugadores y partidos) |
 | backend | `npm run typecheck` | Verificación de tipos |
 | frontend | `npm run dev` | Servidor de desarrollo |
 | frontend | `npm run build` | Verificación de tipos y build de producción |
