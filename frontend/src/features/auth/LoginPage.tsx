@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { signIn, useSession } from "../../lib/authClient";
 import { Field } from "../../components/Field";
+import { GoogleButton } from "./GoogleButton";
 import { authErrorMessage, loginSchema, type LoginValues } from "./authSchemas";
 
 export function LoginPage() {
@@ -49,6 +50,7 @@ export function LoginPage() {
             {isSubmitting ? "Ingresando…" : "Ingresar"}
           </button>
         </form>
+        <GoogleButton />
         <p className="auth-switch">
           ¿No tenés cuenta? <Link to="/registro">Registrate</Link>
         </p>
